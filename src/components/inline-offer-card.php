@@ -1,6 +1,6 @@
-<div class="card flex">
-    <img src="<?= htmlspecialchars(BASE_URL . ($offer['img'] != null ? 'public/' . $offer['img'] : $imgPlaceHolder['blank_img'])) ?>" alt="<?= $offer['name'] . '_image'; ?>" class="card-img h-full w-44" />
-    <div class="card-content grow">
+<div class="card md:flex">
+    <img src="<?= htmlspecialchars(BASE_URL . ($offer['img'] != null ? 'public/' . $offer['img'] : $imgPlaceHolder['blank_img'])) ?>" alt="<?= $offer['name'] . '_image'; ?>" class="card-img md:h-full md:w-44" />
+    <div class="card-content md:grow">
         <a href="<?= BASE_URL . 'offer-viewer.php?id=' . $offer['offer_id']; ?>" class="card-title hover:text-primary-500"><?= $offer['name'] ?></a>
         <p class="card-text line-clamp-1 mt-3"><?= $offer['description']; ?></p>
         <div class="mt-3 flex items-center gap-2 **:text-xs">
