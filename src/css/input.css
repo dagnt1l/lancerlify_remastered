@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&display=swap");
+@import "tailwindcss";
+@import "./style.css";
+
+@source '../../index.php';
+@source '../pages/**/*.php';
+@source '../components/*.php';
+@source '../templates/*.php';
+@source '../../index.html';
+
+@custom-variant hover (&:hover);
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@custom-variant icon {
+  & svg {
+    @slot;
+  }
+}
+
+@theme {
+  /* Font family */
+  --font-title: "Baloo Bhaijaan 2", sans-serif;
+  --font-body: "Baloo Bhaijaan 2", sans-serif;
+
+  /* Line height */
+  --leading-1\.2: 1.2;
+
+  /* Colors */
+
+  /* Primary */
+  --color-primary-50: #f3f2ff;
+  --color-primary-100: #ebe8ff;
+  --color-primary-200: #d8d4ff;
+  --color-primary-300: #bbb1ff;
+  --color-primary-400: #9a85ff;
+  --color-primary-500: #6e44ff;
+  --color-primary-600: #6930f7;
+  --color-primary-700: #5b1ee3;
+  --color-primary-800: #4c18bf;
+  --color-primary-900: #40169c;
+  --color-primary-950: #250b6a;
+
+  /* Midnight */
+  --color-midnight-50: #dddbe1;
+  --color-midnight-100: #c3beca;
+  --color-midnight-200: #a9a2b3;
+  --color-midnight-300: #8f869c;
+  --color-midnight-400: #665e73;
+  --color-midnight-500: #575062;
+  --color-midnight-600: #484351;
+  --color-midnight-700: #393541;
+  --color-midnight-800: #2a2730;
+  --color-midnight-900: #1b191f;
+  --color-midnight-950: #0f0e11;
+
+  /* Light */
+  --color-light-50: #FAF9FA;
+  --color-light-100: #F2F1F3;
+  --color-light-200: #EAE9ED;
+  --color-light-300: #E2E0E6;
+  --color-light-400: #DAD8DF;
+  --color-light-500: #D2CFD8;
+  --color-light-600: #CAC7D1;
+  --color-light-700: #C2BFCA;
+  --color-light-800: #BBB6C3;
+  --color-light-900: #B3AEBC;
+  --color-light-950: #ABA6B5;
+}

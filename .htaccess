@@ -1,0 +1,71 @@
+# Lancerlify - XAMPP (/lancerlify/) و Production (جذر الدومين) بدون تعديل
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# ---- HTTPS للسيرفر فقط (أزل # بعد تفعيل شهادة SSL) ----
+# RewriteCond %{HTTPS} !=on
+# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+# RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|192\.168\.)
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ---- الحماية: كل ممنوع يظهر كصفحة 404 ----
+# الملفات والمجلدات المخفية (.git, .env ...) ماعدا .well-known
+RewriteRule (^|/)\.(?!well-known(/|$)) src/pages/errors/not-found.php [L]
+# مجلدات داخلية يستدعيها PHP فقط
+RewriteRule ^(other|node_modules|src/(Classes|components|config|functions|templates))(/|$) src/pages/errors/not-found.php [NC,L]
+# ملفات المشروع الحساسة
+RewriteRule ^(lancerlify\.sql|package(-lock)?\.json|README\.md|index\.html)$ src/pages/errors/not-found.php [NC,L]
+# ---- اكتشاف مسار المشروع تلقائياً ----
+RewriteCond %{REQUEST_URI}::$0 ^(.*/)(.*)::\2$
+RewriteRule ^.*$ - [E=BASE:%1]
+
+# ---- روابط مختصرة: /login.php أو /login ----
+# يبحث في src/pages ومجلداته auth و offers و user و errors
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/$1.php -f
+RewriteRule ^(.+?)(\.php)?$ src/pages/$1.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/auth/$1.php -f
+RewriteRule ^([^/]+?)(\.php)?$ src/pages/auth/$1.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/offers/$1.php -f
+RewriteRule ^([^/]+?)(\.php)?$ src/pages/offers/$1.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/user/$1.php -f
+RewriteRule ^([^/]+?)(\.php)?$ src/pages/user/$1.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/errors/$1.php -f
+RewriteRule ^([^/]+?)(\.php)?$ src/pages/errors/$1.php [L]
+
+# PHP مسموح فقط: index.php وما تحت src/pages
+RewriteCond $1 !^(index|src/pages/.+)$
+RewriteRule ^(.+)\.php(/|$) src/pages/errors/not-found.php [NC,L]
+RewriteRule \.(phtml|phar|php\d)(/|$) src/pages/errors/not-found.php [NC,L]
+
+# مجلد بدون index.php
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteRule ^ src/pages/errors/not-found.php [L]
+
+# ---- الملفات والمجلدات الموجودة تُعرض كما هي ----
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ---- روابط نظيفة ----
+# /auth/login  ->  src/pages/auth/login.php
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/$1.php -f
+RewriteRule ^(.+?)/?$ src/pages/$1.php [L]
+
+# /offers  ->  src/pages/offers/offers.php
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}src/pages/$1/$1.php -f
+RewriteRule ^([^/]+)/?$ src/pages/$1/$1.php [L]
+
+# ---- أي رابط غير معروف ----
+RewriteRule ^ src/pages/errors/not-found.php [L]
