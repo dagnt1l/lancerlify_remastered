@@ -20,7 +20,7 @@ $comments = getQuery('SELECT *, c.id AS comment_id, o.id AS offer_id, u.id AS us
     <p class="text"><span><?php echo $config['app_name']; ?></span> منصة للعمل الحر: انشر عروضك مجانًا وبدون أي عمولة.</p>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 sm:*:scale-110">
       <?php if (!isset($userInformations)) { ?>
-        <a href="<?= BASE_URL ?>src/pages/auth/login.php" class="button theme-primary butified me-auto md:me-0">انضم الآن</a>
+        <a href="<?= BASE_URL ?>src/pages/auth/login.php" class="button theme-primary butified me-auto sm:me-0">انضم الآن</a>
       <?php } ?>
       <a href="<?= BASE_URL ?>src/pages/offers/offers.php" class="button theme-secondary butified me-auto md:me-0">
         تصفح العروض

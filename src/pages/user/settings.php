@@ -266,7 +266,7 @@ if (isset($_POST['delete_user_account'])) {
 
 <!-- Current page scripts -->
 <script src="<?= BASE_URL ?>src/js/length-counter.js"></script>
-<script src="<?= BASE_URL ?>/src/js/password-toggler.js"></script>
+<script src="<?= BASE_URL ?>src/js/password-toggler.js"></script>
 <!-- Current page scripts -->
 
 <?php // Require other files
