@@ -39,7 +39,7 @@ $currentDate = date('Y/m/d');
   <!-- New navbar -->
   <header>
     <nav class="navbar">
-      <a href="index.php" class="nav-title flex items-center gap-3">
+      <a href="<?= BASE_URL ?>index.php" class="nav-title flex items-center gap-3">
         <img src="<?= BASE_URL ?>public/images/logo.svg" alt="logo" class="size-8 md:size-6" />
         <span class="hidden md:inline">لانسرلايفي</span>
       </a>
