@@ -45,8 +45,6 @@ function getQuery($query, $getType = 'assoc', $isPrepared = false, ...$values)
             return $get->fetch_all(MYSQLI_ASSOC);
         }
     }
-
-    $mysqli->close();
 }
 
 // Post query
@@ -76,6 +74,4 @@ function postQuery($query, $isPrepared = false, ...$values)
         // Send the informations to database
         $stmt = $mysqli->query($query);
     }
-
-    $mysqli->close();
 }

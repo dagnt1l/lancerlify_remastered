@@ -60,7 +60,7 @@ if (isset($_POST['send_comment'])) {
         // If the commenter not publisher
         if ($userInformations['id'] != $offer['publisher']) {
             // Notification content
-            $notificationContent = "ارسل <a href='profile.php?username=$userInformations[username]'>$userInformations[username]</a> تعليق جديد لعرض <a href='offer-viewer.php?id=$offerId'>$offer[name]</a>";
+            $notificationContent = 'ارسل <a href="' . BASE_URL . 'profile.php?username=' . $userInformations['username'] . '">' . $userInformations['username'] . '</a> تعليق جديد لعرض <a href="' . BASE_URL . 'offer-viewer.php?id=' . $offerId . '">' . $offer['name'] . '</a>';
 
             // Send notification to offer publisher
             postQuery('INSERT INTO notifications (notification_content, user, notificated_at) VALUES (?, ?, ?);', true, $notificationContent, (int) $offer['publisher'], $currentDate);
